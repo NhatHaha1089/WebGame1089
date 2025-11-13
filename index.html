@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dinosaur Jump Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="game-card">
+      <header>
+        <a href="../index.htm" class="home-btn-snake" **target="_top"**>🏠 Về Trang Chủ</a>        
+        <h1>Game Khủng long nhảy</h1>
+        <div class="controls">Phím: <strong>Space</strong> / <strong>↑</strong> (Nhảy) — <strong>P</strong> (Tạm dừng)</div>
+      </header>
+      <div class="overlay">
+        <canvas id="gameCanvas" width="800" height="200"></canvas>
+        <div class="hud" id="hud">Điểm: 0</div>
+        <div class="center-msg" id="centerMsg" style="display:none;pointer-events:none">
+          <div class="big" id="cmTitle">Game Over</div>
+          <div class="small" id="cmSub">Nhấn <span style="font-weight:700">R</span> để chơi lại<br/>hoặc ấn vào nút Chơi Lại</div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="button-container">
+            <button id="startBtn" class="btn">▶️ Bắt đầu</button>
+            <button id="pauseBtn" class="btn" style="display:none;">⏸️ Tạm dừng</button>
+            <button id="restartBtn" class="btn" style="display:none;">🔄 Chơi lại</button>
+        </div>
+        <span class="hint">Tùy chỉnh: tốc độ tăng dần theo điểm, va chạm đơn giản.</span>
+      </footer>
+      
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

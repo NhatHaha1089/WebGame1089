@@ -1,0 +1,243 @@
+/* styles.css — theme: Chrome T-Rex (monochrome / pixel) */
+:root{
+  --bg: #efefef;          /* page background */
+  --card: #ffffff;        /* card background */
+  --panel: #e9e9e9;       /* panel / canvas bg */
+  --ground: #1b1b1b;      /* ground color (dark) */
+  --dino: #111111;        /* dino color */
+  --ob: #111111;          /* obstacles color (same dark for mono look) */
+  --ui: #222222;          /* UI text */
+  --muted: #8b8b8b;       /* muted text */
+  --accent: #4b4b4b;      /* subtle accents */
+  --radius: 6px;
+  --card-w: 900px;
+}
+
+/* Reset / layout */
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  background:var(--bg);
+  font-family:"Courier New", Courier, monospace;
+  color:var(--ui);
+}
+.wrap{
+  min-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+/* Card */
+.game-card{
+  width:var(--card-w);
+  max-width:100%;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow: 0 18px 50px rgba(20,20,20,0.08);
+  padding:18px;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* Header — compact, monospace, score hint */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+h1{
+  font-size:16px;
+  margin:0;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.controls{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Canvas area — pale, bordered like Chrome */
+.overlay{
+  position:relative;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,0.06);
+  background:linear-gradient(180deg,var(--panel) 0%, #f7f7f7 100%);
+  padding:8px;
+}
+#gameCanvas{
+  display:block;
+  width:100%;
+  max-width:880px;
+  height:auto;
+  background:linear-gradient(180deg,#f7f7f7 0%, #e6e6e6 70%);
+  border-radius:6px;
+  image-rendering: pixelated; /* makes canvas look blocky/pixel-like */
+  box-shadow: inset 0 -16px 28px rgba(0,0,0,0.02);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* HUD — score at top-right like Chrome */
+.hud{
+  position:absolute;
+  right:12px;
+  top:12px;
+  font-weight:700;
+  color:var(--ui);
+  background: rgba(255,255,255,0);
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:13px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  pointer-events:none;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6), 0 -1px 0 rgba(0,0,0,0.06);
+}
+
+/* center message — Game Over styling */
+.center-msg{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  pointer-events:none;
+  /* display:none; (JS controls this) */
+  width:320px;
+}
+.center-msg .big{
+  font-size:28px;
+  font-weight:700;
+  color:var(--dino);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:6px;
+}
+.center-msg .small{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.4;
+}
+
+/* tiny horizontal ground marker — imitates dotted line under ground */
+.ground-line{
+  position:absolute;
+  left:0; right:0;
+  bottom:8px;
+  height:6px;
+  pointer-events:none;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 6px, transparent 6px 12px);
+  opacity:0.6;
+}
+
+/* Footer controls */
+footer{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+  flex-wrap:wrap;
+  /* Căn giữa các nút và hint */
+  justify-content: center;
+}
+.btn{
+  padding:8px 14px;
+  border-radius:8px;
+  background:var(--dino);
+  color:white;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  letter-spacing:0.6px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+.hint{
+  color:var(--muted);
+  font-size:13px;
+  /* Đảm bảo hint nằm ở giữa nếu footer chỉ có 1 dòng */
+  width: 100%;
+  text-align: center;
+  margin-top: 5px;
+}
+
+/* === STYLE MỚI THÊM === */
+.button-container {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  width: 100%; /* Đảm bảo container chiếm đủ rộng */
+}
+/* Style cho nút "Tiếp tục" */
+.btn.resume {
+    background: #e6a700; /* Màu vàng */
+}
+/* ======================== */
+
+
+/* Small screens */
+@media (max-width:520px){
+  .game-card{padding:12px;border-radius:8px}
+  .center-msg{width:260px}
+  h1{font-size:14px}
+  .hud{font-size:12px;right:8px;top:8px}
+  footer {
+    flex-direction: column; /* Xếp chồng các nút trên mobile */
+  }
+}
+
+/* Subtle flicker for score like digital display */
+@keyframes scoreBlink {
+  0% { opacity:1; transform: translateY(0); }
+  50% { opacity:0.85; transform: translateY(-1px); }
+  100% { opacity:1; transform: translateY(0); }
+}
+.hud { animation: scoreBlink 2.2s infinite ease-in-out; }
+
+/* High-contrast fallback */
+@media (prefers-contrast: more){
+  :root{
+    --bg:#eaeaea;
+    --card:#fff;
+    --panel:#e5e5e5;
+    --dino:#000;
+    --ground:#000;
+    --ob:#000;
+    --ui:#000;
+  }
+}
+.home-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #6c757d; /* Màu xám */
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  text-decoration: none; /* Bỏ gạch chân của thẻ <a> */
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.home-btn:hover {
+  background: #5a6268;
+}
+
+/* Sửa lại header để có 3 cột */
+header {
+  display: flex;
+  justify-content: space-between; /* Dàn đều các phần tử */
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Sửa lại H1 để nó tự động căn giữa */
+header h1 {
+  flex-grow: 1; /* Cho phép H1 lấp đầy khoảng trống */
+  text-align: center; /* Tự căn giữa */
+  margin: 0 15px; /* Thêm khoảng cách 2 bên */
+}
